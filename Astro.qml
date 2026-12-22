@@ -117,7 +117,7 @@ Panel {
     reloadableId: "leonavas-astroa50"
     property bool notifiedLow: false
     property bool notifiedCritical: false
-    property bool notifiedFull: false
+    property bool notifiedFull: true
   }
 
   FileView {
@@ -296,7 +296,8 @@ Panel {
     notifyProc.running = true
   }
 
-  // Once per charge, when it reaches 100%; re-arms once it is down to 95%.
+  // Once per charge, when it reaches 100%; arms on a reading of 95% or less, so
+  // a shell restart with the headset sitting full on the dock stays quiet.
   function checkFull() {
     if (!root.hasReading) return
     if (root.percent <= 95) persisted.notifiedFull = false
